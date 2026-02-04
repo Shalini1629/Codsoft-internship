@@ -1,0 +1,60 @@
+#include <iostream>
+using namespace std;
+
+struct Book {
+    string title;
+    string author;
+    bool issued;
+};
+
+int main() {
+    Book books[3] = {
+        {"C++ Basics", "Bjarne", false},
+        {"Data Structures", "Mark Weiss", false},
+        {"OOP Concepts", "Herbert Schildt", false}
+    };
+
+    int choice;
+
+    do {
+        cout << "\n--- LIBRARY MENU ---\n";
+        cout << "1. View Books\n";
+        cout << "2. Issue Book\n";
+        cout << "3. Return Book\n";
+        cout << "4. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                for (int i = 0; i < 3; i++) {
+                    cout << i + 1 << ". " << books[i].title
+                         << " (" << (books[i].issued ? "Issued" : "Available") << ")\n";
+                }
+                break;
+
+            case 2:
+                int issue;
+                cout << "Enter book number to issue: ";
+                cin >> issue;
+                if (!books[issue - 1].issued) {
+                    books[issue - 1].issued = true;
+                    cout << "Book issued successfully.\n";
+                } else {
+                    cout << "Book already issued.\n";
+                }
+                break;
+
+            case 3:
+                int ret;
+                cout << "Enter book number to return: ";
+                cin >> ret;
+                books[ret - 1].issued = false;
+                cout << "Book returned successfully.\n";
+                break;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
