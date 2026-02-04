@@ -1,0 +1,28 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    int guess, number;
+
+    srand(time(0));                 // Seed for random number
+    number = rand() % 100 + 1;       // Random number between 1 and 100
+
+    cout << "Guess the number between 1 and 100\n";
+
+    do {
+        cout << "Enter your guess: ";
+        cin >> guess;
+
+        if (guess > number)
+            cout << "Too high! Try again.\n";
+        else if (guess < number)
+            cout << "Too low! Try again.\n";
+        else
+            cout << "Congratulations! You guessed correctly.\n";
+
+    } while (guess != number);
+
+    return 0;
+}
